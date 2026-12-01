@@ -131,6 +131,29 @@ environment variable (handled automatically by the test runners).
 
 ---
 
+## Smoke-testing the `docs/settings/` snippets
+
+The JSON files under `docs/settings/` are copied verbatim into AI clients
+(Claude Desktop, VS Code, Openapi's own MCP config). To stop them from drifting
+— invalid JSON or a real token accidentally committed — a small pytest guard
+lives at `tests/pytest/test_settings_snippets.py`:
+
+```bash
+pytest tests/pytest/test_settings_snippets.py
+```
+
+For every `docs/settings/*.json` it asserts that:
+
+- the file parses as valid JSON;
+- no token-looking literal (a long hex/base62 run) is committed — use a
+  `${input:...}` placeholder or an obviously-fake value such as
+  `YOUR_OPENAPI_TOKEN` instead.
+
+If the check fails with a "token-looking literal" error, replace the offending
+value with a placeholder and re-run the test.
+
+---
+
 ## Adding a New Test Case
 
 1. Create a directory under `tests/integration/cases/`, e.g. `03_email_check/`
