@@ -6,7 +6,7 @@
         "mcp-remote",
         "http://127.0.0.1:8000",
         "--header",
-        "Authorization: Bearer 68614e09843b57c48308abc5"
+        "Authorization: Bearer YOUR_OPENAPI_TOKEN"
       ]
     }
   }
