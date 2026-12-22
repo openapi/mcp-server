@@ -252,6 +252,12 @@ before the request reaches the MCP layer, so the behaviour is identical.
 
 
 
+## PydanticAI Integration
+
+See the [PydanticAI integration example](docs/pydanticai-example.md)
+for connecting a Python AI agent to the MCP server, configuring
+authentication, and executing an MCP tool.
+
 ## MCP Client Configuration (VS Code)
 
 1. **Generate a Bearer Token**
